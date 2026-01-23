@@ -1,53 +1,61 @@
-# Alpha Sentinel Local Deployment
+<details>
+<summary>English</summary>
 
-This repository contains the key pieces of a local deployment of **Alpha Sentinel**, a Binance/Web3 monitoring system.  It is designed to run on a single machine via Docker Compose and includes a FastAPI control plane and an optional Streamlit UI.
+# Alpha Sentinel Local — Project Overview
 
 ## Completed Features
+- **Local deployment via Docker Compose** – Runs a FastAPI API server and optional Streamlit UI, with SQLite persistence across restarts.
+- **TokenList watcher (P3.0)** – Periodically fetches and diffs token lists, writes alerts, and updates `/state.meta`.
+- **Control plane endpoints** – Expose health/status, refresh token lists, adjust push/translation settings, and inspect source states.
+- **Streamlit dashboard** – Shows monitored trading pairs with 24h/15s metrics, recent alerts, and internal history charts.
+- **K-line charts** – Integrates auto-refreshing Binance candlestick charts as well as internal 15s close and volume charts.
+- **Sources status page** – Presents the current TokenList and BSC watcher status via the API and UI.
 
-- **Local deployment via Docker Compose** – the included `docker‑compose.yml` and `docker‑compose.override.yml` run the FastAPI API server and (optionally) the Streamlit UI.  The `./app` directory in the API container is bind‑mounted so that code changes persist across `docker compose up` rebuilds.
-- **TokenList watcher (P3.0)** – the API watcher can fetch a token list, detect additions/removals/field changes and write corresponding alerts to the SQLite database.  The `/control/sources/tokenlist/refresh` endpoint can trigger a manual refresh.
-- **Control plane endpoints** – health checks, push/mute controls, translation toggles and the ability to update on‑chain settings are exposed via `/control/*` routes.  The state of each watcher can be queried at `/control/sources/status`.
-- **Streamlit UI** – a simple dashboard (`streamlit_app.py`) shows the latest symbol statistics and alerts, allows push/mute and translation settings to be toggled, and can trigger manual token list refreshes.
-- **15‑second and Binance candle charts** – the UI plots internal 15‑second price/volume charts for monitored symbols and can fetch candlestick (OHLC) data from Binance.  A separate toggle allows the Binance chart to auto‑refresh without interfering with the rest of the app.
-- **Sources status page** – the UI includes a tab that exposes the raw JSON returned by `/control/sources/status` for debugging.
-
-## Incomplete / Future Work
-
-- **On‑chain BSC watcher (P3.2) alerts** – although the watcher can build a BSC watchlist and scan for `Transfer` events, producing USD‑denominated alerts is not fully verified.  Price feeds and decimals must be confirmed, and sensible `min_usd` thresholds need to be established to avoid spamming.
-- **Persistent on‑chain scanning** – by default the sample override disables the on‑chain watcher to simplify local testing.  To enable scanning, set `ONCHAIN_ENABLED=1` in your environment and adjust `watchlist_top_n`, `scan_blocks` and related parameters via the `/control/sources/onchain` endpoint.
-- **Comprehensive alert viewing** – the API writes alerts to a SQLite database, but only the latest few alerts appear in the current UI.  A more complete alert history or filtering interface is left for later development.
-- **Sensitive configuration files** – the UI uses a `config.yaml` file for certain settings (e.g. API keys).  This file is intentionally **excluded** from the repository; users should create their own version with the necessary credentials.
-- **Production deployment and CI** – container images are built locally and may fail to pull base images if Docker Hub is blocked.  A proper build pipeline and pre‑cached base images should be set up for production use.
+## Incomplete/Future Work
+- **On-chain BSC watcher (P3.2)** – Watchlist construction works, but chain scanning and alerting are disabled by default.
+- **Full UI source omitted** – To avoid including sensitive configuration, the complete Streamlit UI code is not published in this repository.
+- Additional alert views, data synchronization and CI pipeline are planned.
 
 ## Repository Layout
-
-- `docker‑compose.yml` – base Compose definition for the API and UI containers.
-- `docker‑compose.override.yml` – sample override that bind‑mounts `./app` into the API container and `./ui` into the UI container.  It also disables the BSC on‑chain watcher by default (`ONCHAIN_ENABLED=0`).  Adjust these environment variables as needed.
-- `streamlit_app.py` – the Streamlit application providing the dashboard, controls, charts and status pages.
-- `alpha_sentinel_patch_pack_v4.zip` – a patch bundle containing updated FastAPI components (`app/engine.py`, `app/control.py` and `app/main.py`) used to restore `/control/sources/*` routes in existing deployments.
-- `app/` – the directory from the patch pack containing patched API code.  When using the supplied override, this directory will be mounted into the API container at runtime.
+- `app/` – Control-plane (`control.py`) and engine bootstrap (`main.py`) skeleton.
+- `ui/` – Placeholder `streamlit_app.py` (full code omitted).
+- `docker-compose.yml`, `docker-compose.override.yml` – Run the FastAPI API and optional UI locally.
+- `.gitignore` – Excludes config, data and patch files.
 
 ## Getting Started
+1. Clone this repository and prepare your environment with Docker and Docker Compose.
+2. Copy your local `config.yaml` (API, DB, and key settings) and place it alongside the code (the file is ignored by git).
+3. Run `docker compose up -d` to start the API service; the UI service is optional.
+4. Navigate to `http://localhost:8000/health` to verify the API is running. The dashboard (if enabled) is at `http://localhost:8501/`.
+</details>
 
-1. Clone this repository and extract the patch files:
+<details>
+<summary>中文</summary>
 
-   ```bash
-   git clone <your‑fork‑url>
-   cd <repo>
-   unzip alpha_sentinel_patch_pack_v4.zip
-   # The patched files will extract into the `app/` directory
-   ```
+# Alpha Sentinel 本地版 — 项目概述
 
-2. Review `docker‑compose.override.yml` and set any environment variables you need (e.g. `ONCHAIN_ENABLED=1` to enable on‑chain scanning).
+## 已完成功能
+- **本地 Docker Compose 部署** – 运行 FastAPI 后端和可选的 Streamlit UI，利用 SQLite 数据库持久化数据。
+- **TokenList 监视器（P3.0）** – 定期获取并比对 Token 列表，写入告警并更新 `/state.meta`。
+- **控制面端点接** – 提供健康检查、状态查询、刷新 Token List、调整推送/翻译设置及查看源状态等接口。
+- **Streamlit 仪表盘** – 展示监控交易对的 24小时/15秒指标、最新告警及内部历史图表。
+- **K 线图** – 集成自动刷新的币安蜢灯图，以及内部 15 秒收盘价与成交量图。
+- **Sources 状态页** – 通过 API 和 UI 显示 TokenList 和 BSC 监视器的当前状态。
 
-3. Start the services:
+## 未完成/未来工作
+- **BSC 链上监视器（P3.2）** – 仅实现了 watchlist 构建，链上扫描和告警默认关闭。
+- **完整 UI 代码未公开** – 为避免暴露故前配置，此仓库未包含完整的 Streamlit UI 代码。
+- 计划增加更多告警视图、数据同步和 CI 流水线。
 
-   ```bash
-   docker compose up -d --build
-   ```
+## 目录结构
+- `app/` – 控制面 (`control.py`) 和引擎入口 (`main.py`) 架构。
+- `ui/` – `streamlit_app.py` 占位文件（完整版未提供）。
+- `docker-compose.yml`、`docker-compose.override.yml` – 用于本地运行 API 和可选 UI 服务。
+- `.gitignore` – 忽略配置文件、数据目录及补丁包。
 
-4. Visit the API at `http://localhost:8000` (see `/docs` for Swagger UI) and the dashboard at `http://localhost:8501`.
-
-## Notes on Sensitive Data
-
-This repository **does not** include any credentials, SQLite databases or other sensitive runtime data.  In particular, files such as `config.yaml` or the `data/` directory should be created privately by the operator and must not be committed.
+## 快速开始
+1. 克隆本仓库，并在本地准备好 Docker 与 Docker Compose 环境。
+2. 在项目根目录放置你的 `config.yaml`（API、数据库和密钥等配置）该文件已被 `.gitignore` 忽略。
+3. 运行 `docker compose up -d` 启动 API 服务（UI 服务可选）。
+4. 访问 `http://localhost:8000/health` 确认 API 是否运行；如果启用了 UI，可访问 `http://localhost:8501/`。
+</details>
