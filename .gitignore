@@ -1,0 +1,14 @@
+# Ignore environment and config files
+.env
+config.yaml
+
+# Ignore runtime data and databases
+data/
+*.sqlite
+*.db
+
+# Python cache
+__pycache__/
+
+# Patch bundle (not included)
+alpha_sentinel_patch_pack*.zip
