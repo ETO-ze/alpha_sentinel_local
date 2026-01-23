@@ -1,0 +1,16 @@
+services:
+  api:
+    volumes:
+      # Bind mount the patched API source code into the container so that
+      # `docker compose up --force-recreate` will not revert your local fixes.
+      - ./app:/app/app
+    environment:
+      # Disable on‑chain scanning by default for local testing; set to "1" to enable.
+      ONCHAIN_ENABLED: "0"
+  ui:
+    volumes:
+      # Bind mount the Streamlit UI into the container to enable hot‑reloading.
+      - ./ui:/app/ui
+    environment:
+      # Default API base points at the `api` service defined in docker-compose.yml.
+      API_BASE: "http://api:8000"
