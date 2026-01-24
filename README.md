@@ -1,10 +1,18 @@
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" width="40" height="40"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" width="40" height="40"/>
+  <img src="https://streamlit.io/images/brand/streamlit-logo-primary-colormark.svg" alt="Streamlit" width="40" height="40"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" width="40" height="40"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="SQLite" width="40" height="40"/>
+</p>
+
 <details>
-<summary>English</summary>
+<summaZry>English</summary>
 
 # Alpha Sentinel Local — Project Overview
 
 ## Completed Features
-- **Local deployment via Docker Compose** – Runs a FastAPI API server and optional Streamlit UI, with SQLite persistence across restarts.
+- **LXocal deployment via Docker Compose** – Runs a FastAPI API server and optional Streamlit UI, with SQLite persistence across restarts.
 - **TokenList watcher (P3.0)** – Periodically fetches and diffs token lists, writes alerts, and updates `/state.meta`.
 - **Control plane endpoints** – Expose health/status, refresh token lists, adjust push/translation settings, and inspect source states.
 - **Streamlit dashboard** – Shows monitored trading pairs with 24h/15s metrics, recent alerts, and internal history charts.
