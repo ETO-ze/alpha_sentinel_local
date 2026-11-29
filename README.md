@@ -1,19 +1,13 @@
-## Alpha Sentinel Local — Project Overview
+# Alpha Sentinel Local
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" width="40" height="40"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" width="40" height="40"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" width="40" height="40"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="SQLite" width="40" height="40"/>
-</p>
+A local Python workspace for watching token-list changes. FastAPI exposes the watcher state; the optional Streamlit dashboard shows alerts and price history. The public UI is a placeholder, and on-chain BSC alerts are not enabled by default.
 
-<details>
-<summaZry>English</summary>
+[Docker Compose setup](#getting-started) · [中文](#alpha-sentinel-本地版--项目概述)
 
-# Alpha Sentinel Local — Project Overview
+<a name="alpha-sentinel-local--project-overview"></a><a name="alpha-sentinel-local--project-overview-1"></a>
 
 ## Completed Features
-- **LXocal deployment via Docker Compose** – Runs a FastAPI API server and optional Streamlit UI, with SQLite persistence across restarts.
+- **Local deployment via Docker Compose** – Runs a FastAPI API server and optional Streamlit UI, with SQLite persistence across restarts.
 - **TokenList watcher (P3.0)** – Periodically fetches and diffs token lists, writes alerts, and updates `/state.meta`.
 - **Control plane endpoints** – Expose health/status, refresh token lists, adjust push/translation settings, and inspect source states.
 - **Streamlit dashboard** – Shows monitored trading pairs with 24h/15s metrics, recent alerts, and internal history charts.
@@ -36,24 +30,22 @@
 2. Copy your local `config.yaml` (API, DB, and key settings) and place it alongside the code (the file is ignored by git).
 3. Run `docker compose up -d` to start the API service; the UI service is optional.
 4. Navigate to `http://localhost:8000/health` to verify the API is running. The dashboard (if enabled) is at `http://localhost:8501/`.
-</details>
-
 <details>
-<summary>中文</summary>
+<summary>中文项目说明</summary>
 
-# Alpha Sentinel 本地版 — 项目概述
+## Alpha Sentinel 本地版 — 项目概述
 
 ## 已完成功能
 - **本地 Docker Compose 部署** – 运行 FastAPI 后端和可选的 Streamlit UI，利用 SQLite 数据库持久化数据。
 - **TokenList 监视器（P3.0）** – 定期获取并比对 Token 列表，写入告警并更新 `/state.meta`。
-- **控制面端点接** – 提供健康检查、状态查询、刷新 Token List、调整推送/翻译设置及查看源状态等接口。
+- **控制面端点** – 提供健康检查、状态查询、刷新 Token List、调整推送/翻译设置及查看源状态等接口。
 - **Streamlit 仪表盘** – 展示监控交易对的 24小时/15秒指标、最新告警及内部历史图表。
-- **K 线图** – 集成自动刷新的币安蜢灯图，以及内部 15 秒收盘价与成交量图。
+- **K 线图** – 集成自动刷新的币安蜡烛图，以及内部 15 秒收盘价与成交量图。
 - **Sources 状态页** – 通过 API 和 UI 显示 TokenList 和 BSC 监视器的当前状态。
 
 ## 未完成/未来工作
 - **BSC 链上监视器（P3.2）** – 仅实现了 watchlist 构建，链上扫描和告警默认关闭。
-- **完整 UI 代码未公开** – 为避免暴露故前配置，此仓库未包含完整的 Streamlit UI 代码。
+- **完整 UI 代码未公开** – 为避免暴露敏感配置，此仓库未包含完整的 Streamlit UI 代码。
 - 计划增加更多告警视图、数据同步和 CI 流水线。
 
 ## 目录结构
